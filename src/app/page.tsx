@@ -1,29 +1,26 @@
-import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { AboutSection } from "@/components/sections/about-section";
+import { ContactCta } from "@/components/sections/contact-cta";
+import { HeroSection } from "@/components/sections/hero-section";
+import { MenuPreview } from "@/components/sections/menu-preview";
+import { OffersPreview } from "@/components/sections/offers-preview";
+import { PopularDishesPreview } from "@/components/sections/popular-dishes-preview";
+import { restaurant } from "@/data/restaurant";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-      <h1 className="text-4xl font-bold tracking-tight">
-        Restaurant WhatsApp Ordering System
-      </h1>
-      <p className="mt-4 text-lg text-neutral-700">
-        Growth Variant MVP foundation
-      </p>
-      <nav className="mt-8 flex gap-4">
-        <Link
-          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white"
-          href="/menu"
-        >
-          Menu
-        </Link>
-        <Link
-          className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium"
-          href="/contact"
-        >
-          Contact
-        </Link>
-      </nav>
-    </main>
+    <>
+      <SiteHeader restaurant={restaurant} />
+      <main>
+        <HeroSection restaurant={restaurant} />
+        <PopularDishesPreview />
+        <MenuPreview />
+        <OffersPreview />
+        <AboutSection />
+        <ContactCta restaurant={restaurant} />
+      </main>
+      <SiteFooter restaurant={restaurant} />
+    </>
   );
 }
-
